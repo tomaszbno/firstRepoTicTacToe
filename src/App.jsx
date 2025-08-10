@@ -3,42 +3,12 @@ import './App.css'
 import confetti from 'canvas-confetti'
 
 import {Square} from './components/Square.jsx'
+import { WinnerModal } from './components/WinnerModal.jsx'
+import { checkCol, checkCross, checkRow } from './logic/board.jsx'
 
 const TURNS= {
   X: '✖️',
   O: '⭕'
-}
-
-const checkCol= (boardToCheck, index) => {
-  const auxIdx = index - (Math.floor(index / 3) * 3)
-  if (boardToCheck[auxIdx] &&
-    boardToCheck[auxIdx] === boardToCheck[auxIdx + 3] &&
-    boardToCheck[auxIdx] === boardToCheck[auxIdx + 6]){
-    return boardToCheck[index]
-  }else{
-    return null
-  }
-}
-
-const checkRow = (boardToCheck, index) => {
-  const auxIdx = index - (index % 3)
-  if ( boardToCheck[auxIdx] &&
-    boardToCheck[auxIdx] === boardToCheck[auxIdx + 1] &&
-    boardToCheck[auxIdx] === boardToCheck[auxIdx + 2]){
-    return boardToCheck[index]
-  }else{
-    return null
-  }
-}
-
-const checkCross = (boardToCheck) => {
-  if(boardToCheck[4] === boardToCheck[0] && boardToCheck[0] === boardToCheck[8]){
-    return boardToCheck[4]
-  }
-  if(boardToCheck[4] === boardToCheck[2] && boardToCheck[2] === boardToCheck[6]){
-    return boardToCheck[4]
-  }
-  return null
 }
 
 function App() {
@@ -120,24 +90,7 @@ function App() {
         <Square isSelected={turn === TURNS.O}>{TURNS.O}</Square>
       </section>
 
-      {
-        winner !== null &&(
-          <section className="winner">
-            <div className="text">
-              <h2>
-                {
-                  winner === false ? 'Empate' : `Ganador: ${winner}`
-                }
-              </h2>
-
-              <footer>
-                <button onClick ={resetGame}>Empezar de nuevo</button>
-                </footer>
-            </div>
-
-          </section>
-        )
-      }
+      <WinnerModal resetGame={resetGame} winner={winner} />
 
     </main>
     
