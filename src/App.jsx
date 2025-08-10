@@ -2,25 +2,11 @@ import { useState } from 'react'
 import './App.css'
 import confetti from 'canvas-confetti'
 
+import {Square} from './components/Square.jsx'
+
 const TURNS= {
   X: '✖️',
   O: '⭕'
-}
-
-
-const Square = ({ children , isSelected, updateBoard, index }) => {
-  const className= `square ${isSelected ? 'is-selected' : ''}`
-
-//es llamada y llama a updateBoard cuando hay un click
-  const handleClick= () => {
-    updateBoard(index)
-  }
-
-  return(
-    <div onClick = {handleClick} className={className}>
-      { children }
-    </div>
-  )
 }
 
 const checkCol= (boardToCheck, index) => {
@@ -116,6 +102,7 @@ function App() {
   return (
     <main className="board">
       <h1>Tic tac toe</h1>
+      <button onClick={resetGame}>Reiniciar juego</button>
       <section className="game">
         {
           board.map((_, index) =>{
